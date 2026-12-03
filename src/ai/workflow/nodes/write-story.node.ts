@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel, extractJsonFromText } from '../../models/groq-model.factory.js';
+import { createBedrockModel, extractJsonFromText } from '../../models/bedrock-model.factory.js';
 import { buildWriterPrompt } from '../../prompts/writer.prompt.js';
 import { FinalStorySchema } from '../../schemas/final-story.schema.js';
 import { extractTokenUsage } from '../../../utils/token-usage.js';
@@ -178,7 +178,7 @@ export async function writeStoryNode(state: WorkflowState): Promise<Partial<Work
   }
 
   const start = Date.now();
-  const baseModel = createGroqModel('writer');
+  const baseModel = createBedrockModel('writer');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(FinalStorySchema, {

@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel, extractJsonFromText } from '../../models/groq-model.factory.js';
+import { createBedrockModel, extractJsonFromText } from '../../models/bedrock-model.factory.js';
 import { buildConceptPrompt } from '../../prompts/concept.prompt.js';
 import { StoryConceptSchema, type StoryConcept } from '../../schemas/concept.schema.js';
 import { extractTokenUsage } from '../../../utils/token-usage.js';
@@ -84,7 +84,7 @@ export async function generateConceptNode(state: WorkflowState): Promise<Partial
   logger.info({ generationId: state.generationId }, '[generateConcept] Starting');
   const start = Date.now();
 
-  const baseModel = createGroqModel('concept');
+  const baseModel = createBedrockModel('concept');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(StoryConceptSchema, {

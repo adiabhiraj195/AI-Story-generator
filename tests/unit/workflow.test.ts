@@ -9,7 +9,7 @@ import { evaluateStoryNode, shouldReviseRouter } from '../../src/ai/workflow/nod
 import { reviseStoryNode } from '../../src/ai/workflow/nodes/revise-story.node.js';
 import { finalValidationNode } from '../../src/ai/workflow/nodes/final-validation.node.js';
 import { formatVoiceoverNode } from '../../src/ai/workflow/nodes/format-voiceover.node.js';
-import * as factoryModule from '../../src/ai/models/groq-model.factory.js';
+import * as factoryModule from '../../src/ai/models/bedrock-model.factory.js';
 import type { WorkflowState } from '../../src/ai/workflow/state.js';
 import type { StoryConfiguration } from '../../src/ai/schemas/story-config.schema.js';
 
@@ -65,10 +65,10 @@ describe('LangGraph Story Workflow Nodes (Mocked Groq)', () => {
     mockWithStructuredOutput.mockImplementation(() => ({
       invoke: mockInvoke,
     }));
-    vi.spyOn(factoryModule, 'createGroqModel').mockImplementation(() => ({
+    vi.spyOn(factoryModule, 'createBedrockModel').mockImplementation(() => ({
       invoke: mockInvoke,
       withStructuredOutput: mockWithStructuredOutput,
-    } as unknown as ReturnType<typeof factoryModule.createGroqModel>));
+    } as unknown as ReturnType<typeof factoryModule.createBedrockModel>));
   });
 
   it('1. validateRequestNode calculates correct word-count bounds without calling LLM', async () => {

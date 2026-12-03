@@ -59,7 +59,7 @@ export const EnvSchema = z.object({
   GROQ_WRITER_MAX_TOKENS: intStr(4096),
   GROQ_EVALUATOR_MAX_TOKENS: intStr(2048),
 
-  // Legacy Amazon Bedrock variables (for backward-compatibility)
+  // Amazon Bedrock (AI Generation Configuration)
   BEDROCK_REGION: optionalTrimmedStr(),
   BEDROCK_PROFILE: optionalTrimmedStr(),
   BEDROCK_ACCESS_KEY_ID: optionalTrimmedStr(),
@@ -70,7 +70,7 @@ export const EnvSchema = z.object({
   BEDROCK_AWS_SESSION_TOKEN: optionalTrimmedStr(),
   BEDROCK_API_KEY: optionalTrimmedStr(),
   BEDROCK_API_SECRET: optionalTrimmedStr(),
-  BEDROCK_MODEL_ID: z.string().default('llama-3.3-70b-versatile'),
+  BEDROCK_MODEL_ID: z.string().default('openai.gpt-oss-120b-1:0'),
   BEDROCK_WRITER_MODEL_ID: optionalTrimmedStr(),
   BEDROCK_EVALUATOR_MODEL_ID: optionalTrimmedStr(),
   BEDROCK_WRITER_MAX_TOKENS: intStr(4096),
@@ -230,20 +230,19 @@ if (env.GROQ_API_KEY && !process.env['GROQ_API_KEY']) {
   process.env['GROQ_API_KEY'] = env.GROQ_API_KEY;
 }
 
-// Derived: effective Groq configuration
-export const effectiveGroqModel = env.GROQ_MODEL_ID ?? env.GROQ_MODEL ?? 'llama-3.3-70b-versatile';
-
-// Derived: effective model IDs (fall back to GROQ_MODEL)
-export const effectiveWriterModelId =
-  env.GROQ_WRITER_MODEL ??
-  (env.BEDROCK_WRITER_MODEL_ID ? env.BEDROCK_WRITER_MODEL_ID : effectiveGroqModel);
-
-export const effectiveEvaluatorModelId =
-  env.GROQ_EVALUATOR_MODEL ??
-  (env.BEDROCK_EVALUATOR_MODEL_ID ? env.BEDROCK_EVALUATOR_MODEL_ID : effectiveGroqModel);
-
-// Backward-compatibility: effective AWS Bedrock configuration
+// Derived: effective AWS Bedrock configuration
 export const effectiveBedrockRegion = env.BEDROCK_REGION ?? env.AWS_REGION;
 export const effectiveBedrockProfile = env.BEDROCK_PROFILE ?? env.AWS_PROFILE;
+export const effectiveBedrockModelId = env.BEDROCK_MODEL_ID || 'openai.gpt-oss-120b-1:0';
+
+// Derived: effective model IDs (fall back to BEDROCK_MODEL_ID)
+export const effectiveWriterModelId =
+  env.BEDROCK_WRITER_MODEL_ID ?? effectiveBedrockModelId;
+
+export const effectiveEvaluatorModelId =
+  env.BEDROCK_EVALUATOR_MODEL_ID ?? effectiveBedrockModelId;
+
+// Backward-compatibility alias
+export const effectiveGroqModel = env.GROQ_MODEL_ID ?? env.GROQ_MODEL ?? effectiveBedrockModelId;
 
 export type Env = z.infer<typeof EnvSchema>;

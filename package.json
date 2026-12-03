@@ -28,6 +28,7 @@
     "frontend:start": "npm run start --prefix frontend"
   },
   "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1184.0",
     "@aws-sdk/client-dynamodb": "^3.699.0",
     "@aws-sdk/lib-dynamodb": "^3.699.0",
     "@fastify/cors": "^9.0.1",

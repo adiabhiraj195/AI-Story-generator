@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel, extractJsonFromText } from '../../models/groq-model.factory.js';
+import { createBedrockModel, extractJsonFromText } from '../../models/bedrock-model.factory.js';
 import { buildEvaluatorPrompt } from '../../prompts/evaluator.prompt.js';
 import {
   StoryEvaluationSchema,
@@ -297,7 +297,7 @@ export async function evaluateStoryNode(state: WorkflowState): Promise<Partial<W
   );
 
   const start = Date.now();
-  const baseModel = createGroqModel('evaluator');
+  const baseModel = createBedrockModel('evaluator');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(StoryEvaluationOutputSchema, {

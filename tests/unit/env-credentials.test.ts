@@ -6,7 +6,7 @@ import {
   getDynamoDBCredentials,
   type Env,
 } from '../../src/config/env.js';
-import { createGroqModel } from '../../src/ai/models/groq-model.factory.js';
+import { createBedrockModel } from '../../src/ai/models/bedrock-model.factory.js';
 import { getDynamoDBClient, resetDynamoDBClient } from '../../src/infrastructure/aws/dynamodb.client.js';
 
 describe('Environment Variables & Explicit API Keys Configuration', () => {
@@ -136,27 +136,27 @@ describe('Environment Variables & Explicit API Keys Configuration', () => {
     });
   });
 
-  describe('Groq Model Factory & Configuration', () => {
-    it('instantiates ChatGroq using configured model', () => {
-      const model = createGroqModel('default', {
-        modelId: 'llama-3.3-70b-versatile',
-        apiKey: 'gsk_test_api_key_12345',
+  describe('Bedrock Model Factory & Configuration', () => {
+    it('instantiates BedrockConverseChatModel using configured model', () => {
+      const model = createBedrockModel('default', {
+        modelId: 'openai.gpt-oss-120b-1:0',
+        region: 'us-east-1',
       });
 
       expect(model).toBeDefined();
-      expect(model.model).toBe('llama-3.3-70b-versatile');
-      expect(model.apiKey).toBe('gsk_test_api_key_12345');
+      expect(model.modelId).toBe('openai.gpt-oss-120b-1:0');
+      expect(model.model).toBe('openai.gpt-oss-120b-1:0');
+      expect(model.region).toBe('us-east-1');
     });
 
-    it('passes custom parameters into ChatGroq when creating model', () => {
-      const model = createGroqModel('writer', {
-        apiKey: 'gsk_writer_key',
+    it('passes custom parameters into BedrockConverseChatModel when creating model', () => {
+      const model = createBedrockModel('writer', {
         temperature: 0.85,
         maxTokens: 3000,
       });
 
       expect(model).toBeDefined();
-      expect(model.model).toBeDefined();
+      expect(model.modelId).toBeDefined();
       expect(model.temperature).toBe(0.85);
       expect(model.maxTokens).toBe(3000);
     });

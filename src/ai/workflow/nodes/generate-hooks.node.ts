@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel, extractJsonFromText } from '../../models/groq-model.factory.js';
+import { createBedrockModel, extractJsonFromText } from '../../models/bedrock-model.factory.js';
 import { buildHookPrompt } from '../../prompts/hook.prompt.js';
 import { HookCandidatesSchema, type HookCandidate } from '../../schemas/hook.schema.js';
 import { extractTokenUsage } from '../../../utils/token-usage.js';
@@ -121,7 +121,7 @@ export async function generateHooksNode(state: WorkflowState): Promise<Partial<W
   }
 
   const start = Date.now();
-  const baseModel = createGroqModel('hooks');
+  const baseModel = createBedrockModel('hooks');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(HookCandidatesSchema, {

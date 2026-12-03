@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel, extractJsonFromText } from '../../models/groq-model.factory.js';
+import { createBedrockModel, extractJsonFromText } from '../../models/bedrock-model.factory.js';
 import { buildOutlinePrompt } from '../../prompts/outline.prompt.js';
 import { StoryOutlineSchema, type StoryOutline } from '../../schemas/outline.schema.js';
 import { extractTokenUsage } from '../../../utils/token-usage.js';
@@ -187,7 +187,7 @@ export async function generateOutlineNode(state: WorkflowState): Promise<Partial
   }
 
   const start = Date.now();
-  const baseModel = createGroqModel('outline');
+  const baseModel = createBedrockModel('outline');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(StoryOutlineSchema, {

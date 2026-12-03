@@ -1,5 +1,5 @@
 import { SystemMessage, HumanMessage, type BaseMessage } from '@langchain/core/messages';
-import { createGroqModel } from '../../models/groq-model.factory.js';
+import { createBedrockModel } from '../../models/bedrock-model.factory.js';
 import { buildRevisionPrompt } from '../../prompts/writer.prompt.js';
 import { FinalStorySchema } from '../../schemas/final-story.schema.js';
 import { countWords } from '../../../utils/word-count.js';
@@ -30,7 +30,7 @@ export async function reviseStoryNode(state: WorkflowState): Promise<Partial<Wor
   const currentWordCount = countWords(state.draftScript);
 
   const start = Date.now();
-  const baseModel = createGroqModel('revision');
+  const baseModel = createBedrockModel('revision');
   const model =
     typeof baseModel.withStructuredOutput === 'function'
       ? baseModel.withStructuredOutput(FinalStorySchema, {
